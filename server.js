@@ -1,10 +1,19 @@
 const express = require('express');
 const app = express();
 
+// Read the greeting from the environment variable
+const greeting = process.env.GREETING || 'Hello from your deployed app!';
+
+// API route
 app.get('/api/message', (req, res) => {
-  res.json({ message: 'Hello from your first Express API!' });
+    res.json({
+        message: greeting
+    });
 });
 
-app.listen(3000, () => {
-  console.log('Server is running on http://localhost:3000');
+// Use Render's assigned port
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
 });
